@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
+<title>ArchiveEntryGauge · 重复路径掩盖同名条目。</title>
+<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
+<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">重复路径掩盖同名条目。</text>
+<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
+<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
+<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
+<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
+<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
+<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
+<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
+<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
+<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">entries</text>
+<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<rect x="52" y="240" width="132.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
+<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">expanded_bytes</text>
+<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">5</text>
+<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
+<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
+<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
+<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
+<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
+<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
+<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
+<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
+<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">entries</text>
+<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
+<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">expanded_bytes</text>
+<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
+<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
+<rect x="513" y="289" width="237.6" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+</svg>

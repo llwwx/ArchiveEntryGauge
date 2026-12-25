@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ArchiveEntryGauge 横幅" width="960">
+<img src="assets/banner.zh-CN.svg" alt="ArchiveEntryGauge 横幅" width="960">
 
 **在解压前对 ZIP 中央目录元数据做零解压安全与配额预检。**
 
-<img src="assets/badges.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
+<img src="assets/badges.zh-CN.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
 
 [English](README.md) · 简体中文
 
@@ -24,8 +24,36 @@
 ArchiveEntryGauge 仅读取 ZIP 中央目录（Central Directory），不解压任何文件内容字节，并以确定性的 JSON 报告与清晰的退出码列出全部结构或配额违规。
 
 <div align="center">
-<img src="assets/concept.svg" alt="good.zip、bad.zip 与八项中央目录策略门禁对比" width="960">
+<img src="assets/concept.zh-CN.svg" alt="good.zip、bad.zip 与八项中央目录策略门禁对比" width="960">
 </div>
+
+### 只改一处，验证判定边界
+
+在内存中修改通过检查的样例，观察判定如何改变。原文件保持不变。
+
+```python
+import json
+from pathlib import Path
+from archiveentrygauge import analyze
+
+path = Path("examples/clean.json")
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["max_total_bytes"] = 4
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
+```
+
+预期摘要
+
+```json
+{
+  "entries": 1,
+  "expanded_bytes": 5,
+  "violations": 1
+}
+```
 
 ## 快速开始
 
@@ -45,7 +73,7 @@ python -m archiveentrygauge examples/flagged.json
 ```
 
 <div align="center">
-<img src="assets/demo.svg" alt="ArchiveEntryGauge 在提交样例上的终端输出与退出码" width="960">
+<img src="assets/demo.zh-CN.svg" alt="ArchiveEntryGauge 在提交样例上的终端输出与退出码" width="960">
 </div>
 
 ## 工作原理

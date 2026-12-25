@@ -27,6 +27,34 @@ ArchiveEntryGauge reads only the ZIP central directory—never extracting or dec
 <img src="assets/concept.svg" alt="Comparison of good.zip, bad.zip, and the eight central-directory policy gates" width="960">
 </div>
 
+### A single change that triggers review
+
+Modify the passing example in memory. The original file stays intact.
+
+```python
+import json
+from pathlib import Path
+from archiveentrygauge import analyze
+
+path = Path("examples/clean.json")
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["max_total_bytes"] = 4
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
+```
+
+Expected summary
+
+```json
+{
+  "entries": 1,
+  "expanded_bytes": 5,
+  "violations": 1
+}
+```
+
 ## Quick Start
 
 Python 3.11+, zero runtime dependencies, no network access, no GPU, no API keys.

@@ -1,10 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="575" height="22" viewBox="0 0 575 22" role="img" aria-label="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD">
-<title>python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD</title>
-<g font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" fill="#fff">
-<g><rect x="0" width="106" height="22" rx="3" fill="#2b3a52"/><rect x="56" width="50" height="22" rx="3" fill="#3776ab"/><rect x="56" width="6" height="22" fill="#3776ab"/><text x="28.0" y="15" text-anchor="middle">python</text><text x="81.0" y="15" text-anchor="middle">3.11+</text></g>
-<g><rect x="114" width="119" height="22" rx="3" fill="#2b3a52"/><rect x="211" width="22" height="22" rx="3" fill="#2f9e7a"/><rect x="211" width="6" height="22" fill="#2f9e7a"/><text x="162.5" y="15" text-anchor="middle">dependencies</text><text x="222.0" y="15" text-anchor="middle">0</text></g>
-<g><rect x="241" width="113" height="22" rx="3" fill="#2b3a52"/><rect x="304" width="50" height="22" rx="3" fill="#4a7fd0"/><rect x="304" width="6" height="22" fill="#4a7fd0"/><text x="272.5" y="15" text-anchor="middle">version</text><text x="329.0" y="15" text-anchor="middle">0.1.0</text></g>
-<g><rect x="362" width="99" height="22" rx="3" fill="#2b3a52"/><rect x="405" width="56" height="22" rx="3" fill="#6c5ce7"/><rect x="405" width="6" height="22" fill="#6c5ce7"/><text x="383.5" y="15" text-anchor="middle">ruff</text><text x="433.0" y="15" text-anchor="middle">0.17.8</text></g>
-<g><rect x="469" width="106" height="22" rx="3" fill="#2b3a52"/><rect x="532" width="43" height="22" rx="3" fill="#b8860b"/><rect x="532" width="6" height="22" fill="#b8860b"/><text x="500.5" y="15" text-anchor="middle">license</text><text x="553.5" y="15" text-anchor="middle">0BSD</text></g>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="703" height="22" viewBox="0 0 703 22" role="img" xml:lang="en">
+<title>ArchiveEntryGauge / Package metadata</title>
+<rect x="0" y="0" width="132" height="22" fill="#24364f" rx="4" stroke="none"/>
+<rect x="68" y="0" width="64" height="22" fill="#116559" rx="3" stroke="none"/>
+<text x="34.0" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Python</text>
+<text x="100.0" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">3.11+</text>
+<rect x="140" y="0" width="144" height="22" fill="#24364f" rx="4" stroke="none"/>
+<rect x="252" y="0" width="32" height="22" fill="#116559" rx="3" stroke="none"/>
+<text x="196.0" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Dependencies</text>
+<text x="268.0" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">0</text>
+<rect x="292" y="0" width="139" height="22" fill="#24364f" rx="4" stroke="none"/>
+<rect x="367" y="0" width="64" height="22" fill="#116559" rx="3" stroke="none"/>
+<text x="329.5" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Version</text>
+<text x="399.0" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">0.1.0</text>
+<rect x="439" y="0" width="125" height="22" fill="#24364f" rx="4" stroke="none"/>
+<rect x="492" y="0" width="72" height="22" fill="#116559" rx="3" stroke="none"/>
+<text x="465.5" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Ruff</text>
+<text x="528.0" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">0.17.8</text>
+<rect x="572" y="0" width="131" height="22" fill="#24364f" rx="4" stroke="none"/>
+<rect x="647" y="0" width="56" height="22" fill="#116559" rx="3" stroke="none"/>
+<text x="609.5" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">License</text>
+<text x="675.0" y="15.5" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">0BSD</text>
 </svg>
