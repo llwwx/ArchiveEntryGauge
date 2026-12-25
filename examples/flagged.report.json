@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "entries": 3,
+    "expanded_bytes": 3,
+    "violations": 2
+  },
+  "details": {
+    "violations": [
+      {
+        "entry": "../outside.txt",
+        "reason": "unsafe_path"
+      },
+      {
+        "entry": "a.txt",
+        "reason": "duplicate_or_alias"
+      }
+    ]
+  }
+}

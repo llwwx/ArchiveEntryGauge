@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img"><title>ArchiveEntryGauge actual fixture results</title>
+<rect width="1200" height="680" rx="26" fill="#101827"/>
+<path d="M0 0 H1200 V8 H0Z" fill="#df9ef0"/>
+<text x="60" y="65" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#93a6bf">LOCAL TOOLS / VERIFIED FIXTURES</text>
+<text x="60" y="125" font-family="sans-serif" font-size="54" font-weight="700" fill="#f3f7ff">ArchiveEntryGauge</text>
+<text x="60" y="165" font-family="sans-serif" font-size="22" fill="#b9c9df">Inspect ZIP entry metadata before extraction.</text>
+<rect x="60" y="210" width="520" height="390" rx="22" fill="#182438" stroke="#34465f"/>
+<circle cx="98" cy="252" r="8" fill="#52d9b0"/><text x="120" y="259" font-size="20" font-family="sans-serif" font-weight="600" fill="#52d9b0">CLEAN • exit 0</text>
+<text x="90" y="307" font-size="19" font-family="monospace" fill="#cdd8e7">entries</text><text x="550" y="307" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">1</text><path d="M90 320 H550" stroke="#2c3d55"/>
+<text x="90" y="352" font-size="19" font-family="monospace" fill="#cdd8e7">expanded bytes</text><text x="550" y="352" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">5</text><path d="M90 365 H550" stroke="#2c3d55"/>
+<text x="90" y="397" font-size="19" font-family="monospace" fill="#cdd8e7">violations</text><text x="550" y="397" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">0</text><path d="M90 410 H550" stroke="#2c3d55"/>
+<rect x="620" y="210" width="520" height="390" rx="22" fill="#182438" stroke="#34465f"/>
+<circle cx="658" cy="252" r="8" fill="#ffad85"/><text x="680" y="259" font-size="20" font-family="sans-serif" font-weight="600" fill="#ffad85">FLAGGED • exit 1</text>
+<text x="650" y="307" font-size="19" font-family="monospace" fill="#cdd8e7">entries</text><text x="1110" y="307" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">3</text><path d="M650 320 H1110" stroke="#2c3d55"/>
+<text x="650" y="352" font-size="19" font-family="monospace" fill="#cdd8e7">expanded bytes</text><text x="1110" y="352" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">3</text><path d="M650 365 H1110" stroke="#2c3d55"/>
+<text x="650" y="397" font-size="19" font-family="monospace" fill="#cdd8e7">violations</text><text x="1110" y="397" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">2</text><path d="M650 410 H1110" stroke="#2c3d55"/>
+<text x="60" y="646" font-size="18" font-family="monospace" fill="#8da9c6">Actual synthetic fixture runs • Python 3.11+ • no API or GPU required</text></svg>

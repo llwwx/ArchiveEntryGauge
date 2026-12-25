@@ -1,0 +1,5 @@
+include README.md README.zh-CN.md LICENSE
+recursive-include assets *
+recursive-include examples *
+recursive-include tests *.py
+recursive-include tools *.py
