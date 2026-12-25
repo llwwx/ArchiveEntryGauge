@@ -1,17 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img"><title>ArchiveEntryGauge actual fixture results</title>
-<rect width="1200" height="680" rx="26" fill="#101827"/>
-<path d="M0 0 H1200 V8 H0Z" fill="#df9ef0"/>
-<text x="60" y="65" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#93a6bf">LOCAL TOOLS / VERIFIED FIXTURES</text>
-<text x="60" y="125" font-family="sans-serif" font-size="54" font-weight="700" fill="#f3f7ff">ArchiveEntryGauge</text>
-<text x="60" y="165" font-family="sans-serif" font-size="22" fill="#b9c9df">Inspect ZIP entry metadata before extraction.</text>
-<rect x="60" y="210" width="520" height="390" rx="22" fill="#182438" stroke="#34465f"/>
-<circle cx="98" cy="252" r="8" fill="#52d9b0"/><text x="120" y="259" font-size="20" font-family="sans-serif" font-weight="600" fill="#52d9b0">CLEAN • exit 0</text>
-<text x="90" y="307" font-size="19" font-family="monospace" fill="#cdd8e7">entries</text><text x="550" y="307" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">1</text><path d="M90 320 H550" stroke="#2c3d55"/>
-<text x="90" y="352" font-size="19" font-family="monospace" fill="#cdd8e7">expanded bytes</text><text x="550" y="352" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">5</text><path d="M90 365 H550" stroke="#2c3d55"/>
-<text x="90" y="397" font-size="19" font-family="monospace" fill="#cdd8e7">violations</text><text x="550" y="397" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">0</text><path d="M90 410 H550" stroke="#2c3d55"/>
-<rect x="620" y="210" width="520" height="390" rx="22" fill="#182438" stroke="#34465f"/>
-<circle cx="658" cy="252" r="8" fill="#ffad85"/><text x="680" y="259" font-size="20" font-family="sans-serif" font-weight="600" fill="#ffad85">FLAGGED • exit 1</text>
-<text x="650" y="307" font-size="19" font-family="monospace" fill="#cdd8e7">entries</text><text x="1110" y="307" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">3</text><path d="M650 320 H1110" stroke="#2c3d55"/>
-<text x="650" y="352" font-size="19" font-family="monospace" fill="#cdd8e7">expanded bytes</text><text x="1110" y="352" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">3</text><path d="M650 365 H1110" stroke="#2c3d55"/>
-<text x="650" y="397" font-size="19" font-family="monospace" fill="#cdd8e7">violations</text><text x="1110" y="397" text-anchor="end" font-size="23" font-family="monospace" fill="#f4f7fb">2</text><path d="M650 410 H1110" stroke="#2c3d55"/>
-<text x="60" y="646" font-size="18" font-family="monospace" fill="#8da9c6">Actual synthetic fixture runs • Python 3.11+ • no API or GPU required</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="t">
+<title id="t">ArchiveEntryGauge CLI run on the committed fixtures</title>
+<rect width="960" height="364" rx="16" fill="#0d1524"/>
+<rect width="960" height="38" rx="16" fill="#182438"/>
+<rect y="22" width="960" height="16" fill="#182438"/>
+<circle cx="26" cy="19" r="6" fill="#ff6b6b"/><circle cx="48" cy="19" r="6" fill="#ffd166"/><circle cx="70" cy="19" r="6" fill="#52d9b0"/>
+<text x="480" y="24" font-family="Consolas, 'Courier New', monospace" font-size="13" text-anchor="middle" fill="#8da9c6">archiveentrygauge - examples</text>
+<g xml:space="preserve" font-family="Consolas, 'Courier New', monospace" font-size="14.5">
+<text x="28" y="70" fill="#8da9c6">$ archiveentrygauge examples/clean.json</text>
+<text x="28" y="94" fill="#52d9b0">ArchiveEntryGauge  |  PASS</text>
+<text x="28" y="114" fill="#cdd8e7">  entries                    1</text>
+<text x="28" y="134" fill="#cdd8e7">  expanded_bytes             5</text>
+<text x="28" y="154" fill="#cdd8e7">  violations                 0</text>
+<text x="28" y="174" fill="#cdd8e7">  use --json for diagnostic details</text>
+<text x="28" y="194" fill="#52d9b0">$ echo exit $?   # 0</text>
+
+<text x="28" y="228" fill="#8da9c6">$ archiveentrygauge examples/flagged.json</text>
+<text x="28" y="252" fill="#ffad85">ArchiveEntryGauge  |  REVIEW</text>
+<text x="28" y="272" fill="#cdd8e7">  entries                    3</text>
+<text x="28" y="292" fill="#cdd8e7">  expanded_bytes             3</text>
+<text x="28" y="312" fill="#cdd8e7">  violations                 2</text>
+<text x="28" y="332" fill="#cdd8e7">  use --json for diagnostic details</text>
+<text x="28" y="350" fill="#ffad85">$ echo exit $?   # 1</text>
+
+<text x="498" y="70" fill="#8da9c6">$ archiveentrygauge missing.json</text>
+<text x="498" y="94" font-size="13" fill="#ff6b6b">input error: [Errno 2] No such file or directory:</text>
+<text x="498" y="114" font-size="13" fill="#ff6b6b">'missing.json'</text>
+<text x="498" y="136" fill="#ff6b6b">$ echo exit $?   # 2</text>
+
+<text x="498" y="182" fill="#8da9c6">flagged violations (--json)</text>
+<text x="498" y="204" font-size="13" fill="#ffad85">../outside.txt  -&gt; unsafe_path</text>
+<text x="498" y="224" font-size="13" fill="#ffad85">a.txt           -&gt; duplicate_or_alias</text>
+
+<text x="498" y="268" fill="#8da9c6">exit codes</text>
+<text x="498" y="292" font-size="13.5" fill="#cdd8e7">0  archive passed all metadata gates</text>
+<text x="498" y="312" font-size="13.5" fill="#cdd8e7">1  valid input, policy violations found</text>
+<text x="498" y="332" font-size="13.5" fill="#cdd8e7">2  invalid manifest, bad ZIP, or I/O error</text>
+</g>
+</svg>

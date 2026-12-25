@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="t d">
+<title id="t">ArchiveEntryGauge</title>
+<desc id="d">Inspect ZIP entry metadata before extraction without decompressing a single byte.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1524"/><stop offset="1" stop-color="#14213a"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#52d9b0"/><stop offset="1" stop-color="#75b8f6"/></linearGradient>
+</defs>
+<rect width="960" height="280" rx="22" fill="url(#bg)"/>
+<rect width="960" height="6" fill="url(#bar)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="48" y="58" font-size="13" letter-spacing="3.5" fill="#8da9c6">ARCHIVE SECURITY / CENTRAL DIRECTORY PREFLIGHT</text>
+<text x="48" y="114" font-size="48" font-weight="700" fill="#f3f7ff">ArchiveEntryGauge</text>
+<text x="48" y="152" font-size="18" fill="#b9c9df">Inspect ZIP entry metadata before extraction</text>
+<text x="48" y="176" font-size="18" fill="#b9c9df">without decompressing a single byte.</text>
+<rect x="48" y="206" width="144" height="32" rx="16" fill="#182438" stroke="#34465f"/>
+<text x="120" y="227" font-size="14" text-anchor="middle" fill="#52d9b0">zero extraction</text>
+<rect x="204" y="206" width="154" height="32" rx="16" fill="#182438" stroke="#34465f"/>
+<text x="281" y="227" font-size="14" text-anchor="middle" fill="#75b8f6">8 metadata checks</text>
+<rect x="370" y="206" width="124" height="32" rx="16" fill="#182438" stroke="#34465f"/>
+<text x="432" y="227" font-size="14" text-anchor="middle" fill="#ffad85">CI exit codes</text>
+</g>
+<rect x="524" y="34" width="392" height="212" rx="16" fill="#101a2c" stroke="#34465f"/>
+<circle cx="548" cy="58" r="5" fill="#ff6b6b"/><circle cx="566" cy="58" r="5" fill="#ffd166"/><circle cx="584" cy="58" r="5" fill="#52d9b0"/>
+<g xml:space="preserve" font-family="Consolas, 'Courier New', monospace" font-size="13.5">
+<text x="548" y="92" fill="#8da9c6">$ archiveentrygauge examples/flagged.json</text>
+<text x="548" y="118" fill="#ffad85">ArchiveEntryGauge  |  REVIEW</text>
+<text x="548" y="142" fill="#cdd8e7">  entries                    3</text>
+<text x="548" y="164" fill="#cdd8e7">  expanded_bytes             3</text>
+<text x="548" y="186" fill="#cdd8e7">  violations                 2</text>
+<text x="548" y="216" fill="#ff6b6b">../outside.txt, a.txt  |  exit 1</text>
+</g>
+</svg>
