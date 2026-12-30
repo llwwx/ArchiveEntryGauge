@@ -1,39 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>ArchiveEntryGauge · Duplicate paths hide an entry.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">Duplicate paths hide an entry.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">entries</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="132.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">expanded_bytes</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">5</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="289" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">violations</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">entries</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">expanded_bytes</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="237.6" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">A five-byte file exceeds the four-byte cap and the one-level depth limit</title>
+<desc id="desc">¤docs/readme.txt¤ reaches depth **2**. Removing the directory would fix the depth violation alone. The file would still exceed the size cap by one byte.</desc>
+<rect x="0" y="0" width="960" height="352" rx="0" fill="#f7f1df"/>
+<defs><pattern id="over" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" fill="none" stroke="#152221" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
+</pattern></defs>
+<text x="45" y="52" font-size="31" fill="#152221" font-weight="700">One member trips two limits</text>
+<text x="920" y="52" font-size="22" fill="#81552a" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">docs/readme.txt</text>
+<path d="M44 77L913 77" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.32"/>
+<text x="46" y="124" font-size="17" fill="#81552a" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">MEMBER SIZE</text>
+<text x="46" y="232" font-size="17" fill="#81552a" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">PATH DEPTH</text>
+<rect x="265" y="105" width="126" height="60" rx="3" fill="#97bda5"/>
+<text x="328" y="144" font-size="22" fill="#152221" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1 B</text>
+<rect x="396" y="105" width="126" height="60" rx="3" fill="#97bda5"/>
+<text x="459" y="144" font-size="22" fill="#152221" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1 B</text>
+<rect x="527" y="105" width="126" height="60" rx="3" fill="#97bda5"/>
+<text x="590" y="144" font-size="22" fill="#152221" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1 B</text>
+<rect x="658" y="105" width="126" height="60" rx="3" fill="#97bda5"/>
+<text x="721" y="144" font-size="22" fill="#152221" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1 B</text>
+<rect x="789" y="105" width="126" height="60" rx="3" fill="#ffa270"/>
+<rect x="789" y="105" width="126" height="60" rx="3" fill="url(#over)"/>
+<text x="852" y="144" font-size="22" fill="#152221" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1 B</text>
+<path d="M786 94L786 183" fill="none" stroke="#152221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text style="white-space:pre" x="772" y="196" font-size="16" fill="#152221" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">LIMIT  4 B</text>
+<text x="265" y="236" font-size="23" fill="#152221" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">docs/</text>
+<path d="M285 251V286H356" fill="none" stroke="#152221" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="370" y="256" width="234" height="57" rx="4" fill="#ffa270"/>
+<text x="393" y="292" font-size="24" fill="#152221" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">readme.txt</text>
+<text style="white-space:pre" x="907" y="292" font-size="20" fill="#81552a" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">DEPTH 2  &gt;  1</text>
 </svg>

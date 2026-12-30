@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ArchiveEntryGauge banner" width="960">
+<img src="assets/banner.svg" alt="ArchiveEntryGauge · A five-byte file exceeds the four-byte cap and the one-level depth limit" width="100%">
 
-**Inspect ZIP entry metadata before extraction.**
-
-<img src="assets/badges.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
+**Check ZIP member sizes, path depth and filename conflicts before planning an extraction.**
 
 English · [简体中文](README.zh-CN.md)
 
 [Why](#why-archiveentrygauge) · [Quick Start](#quick-start) · [How It Works](#how-it-works) · [Integration Recipes](#integration-recipes) · [Input Contract](#input-contract) · [Output Contract](#output-contract) · [CLI Reference](#cli-reference) · [Scope and Limits](#scope-and-limits) · [Development](#development-and-verification)
 
 </div>
+
+A ZIP can fit in the staging directory and still fail a flat import. Check **each member** against the receiving system’s limits before unpacking.
 
 ## One minute · A ZIP can fit the quota and still fail
 
@@ -39,6 +39,8 @@ python archiveentrygauge.py examples/member_limits.json --json
 
 Optional limits are inclusive integers. `max_member_bytes` (0–10¹²) checks the declared size of each entry. `max_path_depth` (1–65535) counts components including the filename and ignores a trailing slash. Directory spellings are checked against explicit entries and inferred parents in either order. Metadata alone cannot verify the payload. No bytes are extracted.
 
+<img src="assets/demo.svg" alt="member_limits.json · ArchiveEntryGauge terminal output and exit 1" width="100%">
+
 ## Why ArchiveEntryGauge?
 
 Unpacking an untrusted or cross-platform ZIP archive directly onto disk exposes build pipelines, dataset loaders, and release verifiers to structural hazards before any payload validator even runs:
@@ -50,9 +52,9 @@ Unpacking an untrusted or cross-platform ZIP archive directly onto disk exposes 
 
 ArchiveEntryGauge reads only the ZIP central directory—never extracting or decompressing member bytes—and reports every structural or quota violation with deterministic JSON output and CI-ready exit codes.
 
-<div align="center">
-<img src="assets/concept.svg" alt="Comparison of good.zip, bad.zip, and the eight central-directory policy gates" width="960">
-</div>
+<img src="assets/concept.svg" alt="A five-byte file exceeds the four-byte cap and the one-level depth limit" width="100%">
+
+`docs/readme.txt` reaches depth **2**. Removing the directory would fix the depth violation alone. The file would still exceed the size cap by one byte.
 
 ### A single change that triggers review
 
@@ -98,10 +100,6 @@ Or run directly from a source checkout without installing:
 python archiveentrygauge.py examples/clean.json
 python -m archiveentrygauge examples/flagged.json
 ```
-
-<div align="center">
-<img src="assets/demo.svg" alt="Terminal output of ArchiveEntryGauge on the committed fixtures with exit codes" width="960">
-</div>
 
 ## How It Works
 
@@ -247,6 +245,8 @@ archiveentrygauge [-h] [--version] [--json] input
 - **Diff-friendly reports.** Output contains no timestamps, absolute host paths, or environment-dependent metadata.
 
 ## Development and Verification
+
+<img src="assets/badges.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
 
 The CI workflow ([.github/workflows/ci.yml](.github/workflows/ci.yml)) verifies Linux, Windows, and macOS across Python 3.11 and 3.12:
 

@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ArchiveEntryGauge 横幅" width="960">
+<img src="assets/banner.zh-CN.svg" alt="ArchiveEntryGauge · 同一个五字节文件超出四字节上限，路径还多出一层" width="100%">
 
-**在解压前对 ZIP 中央目录元数据做零解压安全与配额预检。**
-
-<img src="assets/badges.zh-CN.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
+**解压前核对 ZIP 每个成员的大小、路径层级与文件名冲突。**
 
 [English](README.md) · 简体中文
 
 [为什么需要](#为什么需要-archiveentrygauge) · [快速开始](#快速开始) · [工作原理](#工作原理) · [集成示例](#集成示例) · [输入契约](#输入契约) · [输出契约](#输出契约) · [CLI 参考](#cli-参考) · [范围与限制](#范围与限制) · [开发与验证](#开发与验证)
 
 </div>
+
+ZIP 总大小能放进暂存目录，平铺导入仍可能失败。解压前应按接收系统的规则逐个检查归档成员。
 
 ## 一分钟上手 · 总量合格，单个成员仍可能超限
 
@@ -39,6 +39,8 @@ python archiveentrygauge.py examples/member_limits.json --json
 
 两个可选整数上限都允许等于边界。`max_member_bytes`（0 至 10¹²）检查各成员声明的解压后大小。`max_path_depth`（1 至 65535）按路径分量计数，含文件名，末尾斜杠不另计。显式目录和文件推断出的父目录无论先后都检查拼写冲突。工具仅读元数据，不解压，无法验证实际内容。
 
+<img src="assets/demo.zh-CN.svg" alt="member_limits.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么需要 ArchiveEntryGauge
 
 把未经校验或跨平台打包的 ZIP 归档直接解压到磁盘，往往在业务校验器运行之前就会触发路径与配额故障：
@@ -50,9 +52,9 @@ python archiveentrygauge.py examples/member_limits.json --json
 
 ArchiveEntryGauge 仅读取 ZIP 中央目录（Central Directory），不解压任何文件内容字节，并以确定性的 JSON 报告与清晰的退出码列出全部结构或配额违规。
 
-<div align="center">
-<img src="assets/concept.zh-CN.svg" alt="good.zip、bad.zip 与八项中央目录策略门禁对比" width="960">
-</div>
+<img src="assets/concept.zh-CN.svg" alt="同一个五字节文件超出四字节上限，路径还多出一层" width="100%">
+
+`docs/readme.txt` 的路径深度为 **2**。去掉目录只能解决层级违规，文件仍比大小上限多一个字节。
 
 ### 只改一处，验证判定边界
 
@@ -98,10 +100,6 @@ archiveentrygauge examples/flagged.json --json
 python archiveentrygauge.py examples/clean.json
 python -m archiveentrygauge examples/flagged.json
 ```
-
-<div align="center">
-<img src="assets/demo.zh-CN.svg" alt="ArchiveEntryGauge 在提交样例上的终端输出与退出码" width="960">
-</div>
 
 ## 工作原理
 
@@ -247,6 +245,8 @@ archiveentrygauge [-h] [--version] [--json] input
 - **适合版本控制的确定性输出。** 报告不含时间戳、宿主机绝对路径或环境变量信息，可直接用于 diff 与黄金测试。
 
 ## 开发与验证
+
+<img src="assets/badges.zh-CN.svg" alt="python 3.11+, dependencies 0, version 0.1.0, ruff 0.17.8, license 0BSD" height="22">
 
 CI 工作流（[.github/workflows/ci.yml](.github/workflows/ci.yml)）在 Linux、Windows 和 macOS 上覆盖 Python 3.11 与 3.12：
 

@@ -1,28 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>ArchiveEntryGauge · 实际 ZIP 中央目录、声明膨胀大小、路径、符号链接/重复项预检，不解压</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ffb889" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ffb889" text-anchor="start">开发者与发布</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="46.9" font-weight="700" fill="#eff6ff" text-anchor="start">ArchiveEntryGauge</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">实际 ZIP 中央目录、声明膨胀大小、路径、符号链接/重复</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">项预检，不解压</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ffb889"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">violations</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">ArchiveEntryGauge</title>
+<desc id="desc">解压前核对 ZIP 每个成员的大小、路径层级与文件名冲突。</desc>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#152221"/>
+<rect x="0" y="0" width="18" height="280" rx="0" fill="#efdb6d"/>
+<path d="M598 16L598 262" fill="none" stroke="#fffcf1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.55" stroke-dasharray="2 6"/>
+<circle cx="598" cy="12" r="4" fill="#f7f1df"/>
+<circle cx="598" cy="44" r="4" fill="#f7f1df"/>
+<circle cx="598" cy="76" r="4" fill="#f7f1df"/>
+<circle cx="598" cy="108" r="4" fill="#f7f1df"/>
+<circle cx="598" cy="140" r="4" fill="#f7f1df"/>
+<circle cx="598" cy="172" r="4" fill="#f7f1df"/>
+<circle cx="598" cy="204" r="4" fill="#f7f1df"/>
+<circle cx="598" cy="236" r="4" fill="#f7f1df"/>
+<circle cx="598" cy="268" r="4" fill="#f7f1df"/>
+<text style="white-space:pre" x="55" y="52" font-size="17" fill="#efdb6d" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="0.9">ZIP   /   中央目录</text>
+<text x="51" y="134" font-size="51" fill="#fffcf1" font-weight="700" letter-spacing="-1.4">ArchiveEntryGauge</text>
+<text x="55" y="179" font-size="25" fill="#fffcf1" font-weight="500">先查目录，再决定是否解压。</text>
+<text style="white-space:pre" x="56" y="235" font-size="19" fill="#ffa270" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">docs/readme.txt    /    5 B</text>
+<g transform="translate(673 24) rotate(0) scale(1)">
+<path d="M0 60l110 -52 123 53 -110 54Z" fill="#efdb6d"/>
+<path d="M0 60v127l123 59V115Z" fill="#dfa75f"/>
+<path d="M123 115v131l110 -58V61Z" fill="#ac7848"/>
+<path d="M48 37L74 25 191 80V135L166 147V92Z" fill="#fffcf1" opacity="0.78"/>
+<path d="M20 107l82 39v58l-82 -39Z" fill="#f7f1df"/>
+<path d="M27 122L27 154" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M31.9 124.34L31.9 156.34" fill="none" stroke="#152221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M36.8 126.68L36.8 158.68" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41.7 129.02L41.7 161.02" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46.6 131.36L46.6 163.36" fill="none" stroke="#152221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M51.5 133.7L51.5 165.7" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M56.4 136.04L56.4 168.04" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M61.3 138.38L61.3 170.38" fill="none" stroke="#152221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66.2 140.72L66.2 172.72" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M71.1 143.06L71.1 175.06" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 145.4L76 177.4" fill="none" stroke="#152221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M80.9 147.74L80.9 179.74" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M85.8 150.08L85.8 182.08" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M90.7 152.42L90.7 184.42" fill="none" stroke="#152221" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M95.6 154.76L95.6 186.76" fill="none" stroke="#152221" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
 </svg>
