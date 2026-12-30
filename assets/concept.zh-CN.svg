@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <title id="title">同一个五字节文件超出四字节上限，路径还多出一层</title>
-<desc id="desc">¤docs/readme.txt¤ 的路径深度为 **2**。去掉目录只能解决层级违规，文件仍比大小上限多一个字节。</desc>
+<desc id="desc">docs/readme.txt 的路径深度为 2。去掉目录只能解决层级违规，文件仍比大小上限多一个字节。</desc>
 <rect x="0" y="0" width="960" height="352" rx="0" fill="#f7f1df"/>
 <defs><pattern id="over" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" fill="none" stroke="#152221" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
 </pattern></defs>

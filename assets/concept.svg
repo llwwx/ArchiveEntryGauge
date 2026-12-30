@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <title id="title">A five-byte file exceeds the four-byte cap and the one-level depth limit</title>
-<desc id="desc">¤docs/readme.txt¤ reaches depth **2**. Removing the directory would fix the depth violation alone. The file would still exceed the size cap by one byte.</desc>
+<desc id="desc">docs/readme.txt reaches depth 2. Removing the directory would fix the depth violation alone. The file would still exceed the size cap by one byte.</desc>
 <rect x="0" y="0" width="960" height="352" rx="0" fill="#f7f1df"/>
 <defs><pattern id="over" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" fill="none" stroke="#152221" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" opacity="0.27"/>
 </pattern></defs>
