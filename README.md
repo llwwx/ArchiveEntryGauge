@@ -12,6 +12,33 @@ English · [简体中文](README.zh-CN.md)
 
 </div>
 
+## One minute · A ZIP can fit the quota and still fail
+
+A flat importer accepts files up to 4 bytes. [good.zip](examples/good.zip) contains `docs/readme.txt` at 5 bytes. Its archive total passes, but both `max_member_bytes: 4` and `max_path_depth: 1` fail.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python archiveentrygauge.py examples/member_limits.json --json
+```
+
+[Input](examples/member_limits.json) · [Full report](examples/member_limits.report.json) · Exit `1` · `details.violations`
+
+```json
+[
+  {
+    "entry": "docs/readme.txt",
+    "reason": "member_size_limit"
+  },
+  {
+    "entry": "docs/readme.txt",
+    "reason": "path_depth_limit"
+  }
+]
+```
+
+Optional limits are inclusive integers. `max_member_bytes` (0–10¹²) checks the declared size of each entry. `max_path_depth` (1–65535) counts components including the filename and ignores a trailing slash. Directory spellings are checked against explicit entries and inferred parents in either order. Metadata alone cannot verify the payload. No bytes are extracted.
+
 ## Why ArchiveEntryGauge?
 
 Unpacking an untrusted or cross-platform ZIP archive directly onto disk exposes build pipelines, dataset loaders, and release verifiers to structural hazards before any payload validator even runs:

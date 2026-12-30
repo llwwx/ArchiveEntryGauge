@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Inspect ZIP entry metadata before extraction."""
 
 from __future__ import annotations
 
@@ -51,6 +51,35 @@ PROJECT = "ArchiveEntryGauge"
 TAGLINE = "Inspect ZIP entry metadata before extraction."
 
 
+class _PathIndex:
+    """Index implicit and explicit folders without copying each parent path."""
+
+    def __init__(self):
+        self.children = {}
+        self.directories = {}
+        self.files = {}
+
+    def visit(self, parts, normalized, entry, is_directory):
+        parent = 0
+        alias = False
+        for index, (raw, folded) in enumerate(zip(parts, normalized, strict=True)):
+            node = self.children.setdefault((parent, folded), len(self.children) + 1)
+            if is_directory or index + 1 < len(parts):
+                original = self.directories.setdefault(node, raw)
+                if original != raw:
+                    alias = True
+            else:
+                self.files[node] = (normalized, entry)
+            parent = node
+        return alias
+
+    def conflicts(self):
+        for _, entry in sorted(
+            self.files[node] for node in self.files.keys() & self.directories.keys()
+        ):
+            yield {"entry": entry, "reason": "file_directory_conflict"}
+
+
 def analyze(data, base_dir):
     import stat
     import unicodedata
@@ -60,6 +89,10 @@ def analyze(data, base_dir):
     cap = integer(data["max_total_bytes"], 1, 10**12)
     ratio = num(data["max_ratio"])
     limit = integer(data.get("max_entries", 10000), 1, 100000)
+    member_cap = (
+        integer(data["max_member_bytes"], 0, 10**12) if "max_member_bytes" in data else None
+    )
+    depth_cap = integer(data["max_path_depth"], 1, 65535) if "max_path_depth" in data else None
     if (
         ratio <= 0
         or not isinstance(p, str)
@@ -75,9 +108,7 @@ def analyze(data, base_dir):
     issues = []
     total = 0
     seen = {}
-    dirs = set()
-    directory_names = {}
-    regular = set()
+    paths = _PathIndex()
     reserved = {
         "CON",
         "PRN",
@@ -118,28 +149,21 @@ def analyze(data, base_dir):
                     r.compress_size == 0 or r.file_size / r.compress_size > ratio
                 ):
                     reasons.append("ratio_limit")
+                if member_cap is not None and r.file_size > member_cap:
+                    reasons.append("member_size_limit")
+                if depth_cap is not None and len(parts) > depth_cap:
+                    reasons.append("path_depth_limit")
                 if normal in seen:
                     reasons.append("duplicate_or_alias")
                 seen[normal] = n
-                if r.is_dir():
-                    dirs.add(normal)
-                else:
-                    regular.add(normal)
-                for i in range(1, len(normal)):
-                    dirs.add(normal[:i])
-                    prefix = normal[:i]
-                    raw = "/".join(parts[:i])
-                    if prefix in directory_names and directory_names[prefix] != raw:
-                        issues.append({"entry": n, "reason": "directory_alias"})
-                    else:
-                        directory_names[prefix] = raw
+                if paths.visit(parts, normal, n, r.is_dir()):
+                    issues.append({"entry": n, "reason": "directory_alias"})
                 issues.extend({"entry": n, "reason": reason} for reason in reasons)
     except zipfile.BadZipFile as e:
         raise ValueError("invalid ZIP") from e
     if total > cap:
         issues.append({"reason": "total_size_limit"})
-    for k in sorted(regular & dirs):
-        issues.append({"entry": seen[k], "reason": "file_directory_conflict"})
+    issues.extend(paths.conflicts())
     return report(
         not issues,
         {"entries": len(rr), "expanded_bytes": total, "violations": len(issues)},
@@ -163,7 +187,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

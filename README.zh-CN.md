@@ -12,6 +12,33 @@
 
 </div>
 
+## 一分钟上手 · 总量合格，单个成员仍可能超限
+
+若导入器只接受根目录下不超过 4 字节的文件，[good.zip](examples/good.zip) 中 5 字节的 `docs/readme.txt` 虽通过总量检查，却会同时触发 `max_member_bytes: 4` 与 `max_path_depth: 1`。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python archiveentrygauge.py examples/member_limits.json --json
+```
+
+[完整输入](examples/member_limits.json) · [完整报告](examples/member_limits.report.json) · 退出码 `1` · `details.violations`
+
+```json
+[
+  {
+    "entry": "docs/readme.txt",
+    "reason": "member_size_limit"
+  },
+  {
+    "entry": "docs/readme.txt",
+    "reason": "path_depth_limit"
+  }
+]
+```
+
+两个可选整数上限都允许等于边界。`max_member_bytes`（0 至 10¹²）检查各成员声明的解压后大小。`max_path_depth`（1 至 65535）按路径分量计数，含文件名，末尾斜杠不另计。显式目录和文件推断出的父目录无论先后都检查拼写冲突。工具仅读元数据，不解压，无法验证实际内容。
+
 ## 为什么需要 ArchiveEntryGauge
 
 把未经校验或跨平台打包的 ZIP 归档直接解压到磁盘，往往在业务校验器运行之前就会触发路径与配额故障：

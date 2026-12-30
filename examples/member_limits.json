@@ -1,0 +1,7 @@
+{
+  "archive": "good.zip",
+  "max_total_bytes": 1000,
+  "max_ratio": 100,
+  "max_member_bytes": 4,
+  "max_path_depth": 1
+}
