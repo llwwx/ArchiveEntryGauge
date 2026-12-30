@@ -44,7 +44,7 @@ python archiveentrygauge.py examples/member_limits.json --json
 把未经校验或跨平台打包的 ZIP 归档直接解压到磁盘，往往在业务校验器运行之前就会触发路径与配额故障：
 
 - **路径穿越与 Windows 文件名陷阱。** `../outside.txt`、前导斜杠、反斜杠、末尾空格或句点，以及 Windows 保留设备名（`CON`、`NUL.txt`、`COM1`、`LPT¹`）会在解压时跳出目标目录或导致跨平台 I/O 异常。
-- **大小写折叠与 Unicode 规范化覆盖。** 在区分大小写的 Linux 文件系统上打包的归档可以同时包含 `A.txt` 与 `a.txt`、`Docs/a.txt` 与 `docs/b.txt`，或 NFD 与 NFC 不同编码形式的同名文件；一旦在 Windows 或 macOS 上解压，后写入的条目会静默覆盖先前文件或合并目录。
+- **大小写折叠与 Unicode 规范化覆盖。** 在区分大小写的 Linux 文件系统上打包的归档可以同时包含 `A.txt` 与 `a.txt`、`Docs/a.txt` 与 `docs/b.txt`，或同名文件的两种 Unicode 编码形式（如分解形式 `e\u0301.txt` 和预组形式 `é.txt`）；一旦在 Windows 或 macOS 上解压，后写入的条目会静默覆盖先前文件或合并目录。
 - **文件与目录同名冲突及 Unix 特殊文件。** 同时声明普通文件 `app` 与目录 `app/`（或子文件 `app/main.py`）会导致解压中途失败；而 `external_attr` 中编码的 Unix 符号链接（`0o120000`）、命名管道（FIFO）、套接字或设备节点可能将后续写入重定向到受控目录之外。
 - **声明式压缩炸弹与加密条目。** 极高的单文件膨胀率（`file_size / compress_size`）、压缩大小为 0 但声明展开大小非零的条目、超出上限的累计展开字节数，或设置了加密标志位（`flag_bits & 1`）的成员，会耗尽磁盘配额或阻塞无人值守流水线。
 
@@ -117,6 +117,8 @@ python -m archiveentrygauge examples/flagged.json
 | `special_file` | 单条目 | `create_system == 3`（Unix）且 `stat.S_IFMT(external_attr >> 16)` 不属于 `0`、`S_IFREG`、`S_IFDIR`（例如符号链接、FIFO、套接字或设备节点） |
 | `encrypted` | 单条目 | ZIP 通用位标志第 0 位（`flag_bits & 1`）被置位 |
 | `ratio_limit` | 单条目 | `file_size > 0` 且满足 `compress_size == 0` 或 `file_size / compress_size > max_ratio` |
+| `member_size_limit` | 单条目 | 设置上限时，`file_size > max_member_bytes` |
+| `path_depth_limit` | 单条目 | 路径分量数超过 `max_path_depth`，计入文件名，忽略末尾斜杠 |
 | `duplicate_or_alias` | 单条目 | 条目的 NFC + `casefold()` 归一化路径与归档内先前的条目重复 |
 | `directory_alias` | 单条目 | 祖先目录前缀的归一化形式与先前出现的前缀相同，但原始拼写不同（例如 `Docs/a.txt` 与 `docs/b.txt`） |
 | `total_size_limit` | 整个归档 | 所有条目声明的 `file_size` 总和超过 `max_total_bytes` |
@@ -166,6 +168,8 @@ CLI 读取单个 UTF-8 JSON 对象。重复键、`NaN` / `Infinity` 常量以及
 | `max_total_bytes` | 整数 | 必填；`1 <= max_total_bytes <= 1,000,000,000,000`（`10^12`，拒绝布尔值） |
 | `max_ratio` | 数值 | 必填；有限 `int` 或 `float` 且 `max_ratio > 0`（拒绝布尔值） |
 | `max_entries` | 整数 | 可选；`1 <= max_entries <= 100,000`，默认 `10000`（拒绝布尔值）；超出时抛出 `entry limit` |
+| `max_member_bytes` | 整数 | 可选，按各成员声明的解压字节数检查，范围为 0 至 10¹²，含端点。 |
+| `max_path_depth` | 整数 | 可选，每个成员的路径分量数上限，范围为 1 至 65535，含端点。 |
 
 输入示例（[examples/clean.json](examples/clean.json)）：
 

@@ -117,6 +117,8 @@ Given a JSON policy manifest and its parent directory (`base_dir`), `analyze(dat
 | `special_file` | entry | `create_system == 3` (Unix) and `stat.S_IFMT(external_attr >> 16)` is not `0`, `S_IFREG`, or `S_IFDIR` (for example symlinks, FIFOs, sockets, or device nodes) |
 | `encrypted` | entry | ZIP general-purpose bit 0 (`flag_bits & 1`) is set |
 | `ratio_limit` | entry | `file_size > 0` and either `compress_size == 0` or `file_size / compress_size > max_ratio` |
+| `member_size_limit` | entry | `file_size > max_member_bytes` when the limit is set |
+| `path_depth_limit` | entry | Path components exceed `max_path_depth`, counting the filename and ignoring trailing slashes |
 | `duplicate_or_alias` | entry | the entry's NFC + case-folded path tuple matches an earlier entry in the archive |
 | `directory_alias` | entry | an ancestor directory prefix matches an earlier NFC + case-folded prefix whose raw spelling differed (for example `Docs/a.txt` vs. `docs/b.txt`) |
 | `total_size_limit` | archive | the sum of `file_size` across all entries exceeds `max_total_bytes` |
@@ -126,7 +128,7 @@ Given a JSON policy manifest and its parent directory (`base_dir`), `analyze(dat
 
 ### Python library
 
-`analyze(data, base_dir)` accepts a parsed manifest dictionary and a ` pathlib.Path` base directory, returning a JSON-serializable report dictionary. Invalid manifests, missing files, non-ZIP payloads, or archives exceeding `max_entries` raise `ValueError`, `KeyError`, or `OSError`.
+`analyze(data, base_dir)` accepts a parsed manifest dictionary and a `pathlib.Path` base directory, returning a JSON-serializable report dictionary. Invalid manifests, missing files, non-ZIP payloads, or archives exceeding `max_entries` raise `ValueError`, `KeyError`, or `OSError`.
 
 ```python
 import json
@@ -166,6 +168,8 @@ The CLI reads a single UTF-8 JSON object. Duplicate keys, `NaN` / `Infinity` con
 | `max_total_bytes` | integer | required; `1 <= max_total_bytes <= 1,000,000,000,000` (`10^12`; booleans rejected) |
 | `max_ratio` | number | required; finite `int` or `float` with `max_ratio > 0` (booleans rejected) |
 | `max_entries` | integer | optional; `1 <= max_entries <= 100,000`, default `10000` (booleans rejected); archives with more members fail with `entry limit` |
+| `max_member_bytes` | integer | Optional, 0 to 10¹² declared uncompressed bytes per entry, inclusive. |
+| `max_path_depth` | integer | Optional, 1 to 65535 path components per entry, inclusive. |
 
 Example ([examples/clean.json](examples/clean.json)):
 
